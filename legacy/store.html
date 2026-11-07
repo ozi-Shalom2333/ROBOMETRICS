@@ -1,0 +1,952 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RoboMetrics Academy | Robotics and Coding</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --orange: #FF6A00;
+            --dark: #101828;
+            --white: #FFFFFF;
+            --light: #F4F6FA;
+            --text: #303846;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--white);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--white);
+            min-height: 66px;
+            padding: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar .nav-link {
+            color: #172033 !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 10px !important;
+            position: relative;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--orange) !important;
+        }
+
+        .navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--orange);
+            border-radius: 50%;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            padding: 10px;
+        }
+
+        .dropdown-item {
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--light);
+            color: var(--orange);
+        }
+
+        /* HERO CAROUSEL */
+
+        .hero-carousel,
+        .hero-carousel .carousel-inner,
+        .hero-carousel .carousel-item {
+            height: 495px;
+        }
+
+        .hero-carousel .carousel-item {
+            position: relative;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .hero-carousel .carousel-item::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 20, 35, 0.63);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 590px;
+            color: var(--white);
+        }
+
+        .hero-text h1 {
+            font-size: clamp(36px, 4vw, 49px);
+            line-height: 1.22;
+            font-weight: 800;
+            margin-bottom: 17px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-text h1 span {
+            color: var(--orange);
+        }
+
+        .hero-text p {
+            color: #F0F0F0;
+            font-size: 18px;
+            line-height: 1.65;
+            max-width: 550px;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 4px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 65px;
+            height: 65px;
+            top: 45%;
+            bottom: auto;
+            background: rgba(15, 23, 42, 0.75);
+            border-radius: 50%;
+            opacity: 1;
+            margin: 0 15px;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            background: var(--orange);
+        }
+
+        .carousel-indicators {
+            margin-bottom: 15px;
+        }
+
+        .carousel-indicators button {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: none;
+            margin: 0 5px;
+        }
+
+        .carousel-indicators button.active {
+            background: var(--orange);
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section-padding {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            color: var(--navy);
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-heading span {
+            color: var(--orange);
+        }
+
+        .section-description {
+            color: #687386;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        .orange-line {
+            width: 55px;
+            height: 4px;
+            background: var(--orange);
+            margin: 15px auto 20px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro-section {
+            background: var(--light);
+        }
+
+        .intro-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .intro-text h2 {
+            color: var(--navy);
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .intro-text p {
+            line-height: 1.9;
+            color: #596579;
+        }
+
+        .small-label {
+            color: var(--orange);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+
+        /* SOLUTIONS */
+
+        .solution-card {
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .solution-card img {
+            width: 100%;
+            height: 235px;
+            object-fit: cover;
+        }
+
+        .solution-body {
+            padding: 27px;
+        }
+
+        .solution-body h4 {
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .solution-body p {
+            color: #687386;
+            line-height: 1.8;
+        }
+
+        .read-more {
+            color: var(--orange);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .read-more:hover {
+            color: var(--navy);
+        }
+
+        /* WHY US */
+
+        .why-section {
+            background: var(--navy);
+            color: white;
+        }
+
+        .why-section .section-heading {
+            color: white;
+        }
+
+        .why-section .section-description {
+            color: #E0E7F3;
+        }
+
+        .why-card {
+            padding: 30px 22px;
+            height: 100%;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 6px;
+        }
+
+        .why-card i {
+            color: var(--orange);
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .why-card h5 {
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .why-card p {
+            color: #E0E7F3;
+            line-height: 1.7;
+        }
+
+        /* PROJECTS */
+
+        .project-section {
+            background: var(--light);
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .project-card .card-body {
+            padding: 23px;
+        }
+
+        .project-card h5 {
+            color: var(--navy);
+            font-weight: 800;
+        }
+
+        /* GALLERY */
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.025);
+        }
+
+        /* CTA */
+
+        .cta-section {
+            background: var(--orange);
+            color: white;
+            padding: 65px 0;
+        }
+
+        .cta-section h2 {
+            font-weight: 800;
+        }
+
+        .cta-btn {
+            background: white;
+            color: var(--navy);
+            padding: 13px 27px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .cta-btn:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101828;
+            color: white;
+            padding: 65px 0 20px;
+        }
+
+        footer h5 {
+            color: var(--orange);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            color: #CBD2DF;
+            line-height: 1.8;
+        }
+
+        footer a {
+            display: block;
+            color: #CBD2DF;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        footer a:hover {
+            color: var(--orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #344054;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #CBD2DF;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 991px) {
+            .navbar-nav {
+                align-items: flex-start;
+                padding-top: 15px;
+            }
+
+            .navbar .nav-link.active::after {
+                left: 10px;
+                bottom: 3px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-carousel,
+            .hero-carousel .carousel-inner,
+            .hero-carousel .carousel-item {
+                height: 540px;
+            }
+
+            .hero-text {
+                padding: 0 25px;
+            }
+
+            .hero-text h1 {
+                font-size: 37px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+            }
+
+            .carousel-control-prev,
+            .carousel-control-next {
+                width: 43px;
+                height: 43px;
+                margin: 0 5px;
+            }
+
+            .section-heading {
+                font-size: 29px;
+            }
+
+            .intro-image {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+
+    <!-- Logo Symbol -->
+   <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="images/logo.jpg" style="width: 75px;height: auto;object-fit: contain;" alt="RoboMetrics Logo">
+          
+        </a>
+
+    <!-- Logo Text -->
+    <div class="d-flex flex-column" style="line-height: 1;">
+        <span class="fw-bolder" style="font-size: 22px; letter-spacing: -1px;">
+            <span style="color: #1646A0;">Robo</span><span style="color: #FF6A00;">Metrics</span>
+        </span>
+
+        <span class="fw-bold fst-italic mt-1"
+              style="font-size: 17px; color: #102D86;">
+            Academy
+        </span>
+    </div>
+
+</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="careers.html">Careers</a>
+                </li>
+
+               
+                   <li class="nav-item">
+                    <a class="nav-link " href="programs.html">Solution</a>
+                </li>
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                Robotics
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                Software Development
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+ <li class="nav-item">
+                    <a class="nav-link active" href="store.html">Robometrics Store</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+                 
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ================= HERO / PAGE HEADER ================= -->
+<header class="store-hero text-center">
+
+    <div class="container">
+
+        <i class="bi bi-robot hero-icon"></i>
+
+        <h1>Robotics Store</h1>
+
+        <p>
+            Discover quality robotics kits, programmable robots,
+            learning tools and laptops at RoboMetrics Academy.
+            Find the right tools to bring your robotics ideas to life.
+        </p>
+
+        <a href="#products" class="main-btn mt-3">
+            Explore Products
+            <i class="bi bi-arrow-down-circle ms-1"></i>
+        </a>
+
+    </div>
+</header>
+
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products-section" id="products">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="badge rounded-pill px-3 py-2 mb-3"
+                  style="background-color:#fff0e6; color:#ff6a00;">
+                OUR PRODUCTS
+            </span>
+
+            <h2 class="section-title display-6">
+                Explore Our Products
+            </h2>
+
+            <div class="section-line"></div>
+
+            <p class="text-muted">
+                Robotics kits and computers for learning, building and creating.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <!-- MBOT 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card">
+
+                    <img
+                        src="https://www.robotshop.com/cdn/shop/files/pp_1861140_1200x1200.webp?v=1778277674"
+                        class="product-image"
+                        alt="Makeblock mBot 1 robotics kit"
+                        loading="lazy">
+
+                    <div class="card-body text-center">
+
+                        <h5>mBot 1</h5>
+
+                        <p>
+                            A beginner-friendly programmable robot
+                            designed for exploring robotics, building
+                            and coding.
+                        </p>
+
+                        <a href="contact.html" class="product-btn">
+                            Enquire Now
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- MBOT 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card">
+
+                    <img
+                        src="https://www.makeblock.com/cdn/shop/products/P1010132_mBot2_3-SmartWorldAdd-onPack_1.webp?v=1740018930"
+                        class="product-image"
+                        alt="Makeblock mBot 2 robotics kit"
+                        loading="lazy">
+
+                    <div class="card-body text-center">
+
+                        <h5>mBot 2</h5>
+
+                        <p>
+                            An advanced programmable robot kit
+                            for interactive robotics projects
+                            and coding activities.
+                        </p>
+
+                        <a href="contact.html" class="product-btn">
+                            Enquire Now
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- SPIKE PRIME -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card">
+
+                    <img
+                        src="https://www.mercadro.com/cdn/shop/products/SPIKEPrime_12_900x.png?v=1587393455"
+                        class="product-image"
+                        alt="LEGO Education SPIKE Prime kit"
+                        loading="lazy">
+
+                    <div class="card-body text-center">
+
+                        <h5>LEGO SPIKE Prime</h5>
+
+                        <p>
+                            A LEGO robotics kit with programmable
+                            components for building and coding
+                            creative robot models.
+                        </p>
+
+                        <a href="contact.html" class="product-btn">
+                            Enquire Now
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ZMROBO -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card">
+
+                    <img
+                        src="https://cdn.shopify.com/s/files/1/0609/1849/7361/files/construction-kit.jpg?v=1720424299"
+                        class="product-image"
+                        alt="ZMROBO construction robotics kit"
+                        loading="lazy">
+
+                    <div class="card-body text-center">
+
+                        <h5>ZMROBO Kits</h5>
+
+                        <p>
+                            Creative robotics construction kits
+                            for building different robot models
+                            and exploring programming.
+                        </p>
+
+                        <a href="contact.html" class="product-btn">
+                            Enquire Now
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- MINDSTORMS EV3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card">
+
+                    <img
+                        src="https://ecx.images-amazon.com/images/I/9172k4887lL._SL1500_.jpg"
+                        class="product-image"
+                        alt="LEGO Mindstorms EV3 robotics kit"
+                        loading="lazy">
+
+                    <div class="card-body text-center">
+
+                        <h5>LEGO Mindstorms EV3</h5>
+
+                        <p>
+                            A programmable LEGO robotics system
+                            for building and experimenting with
+                            different robot designs.
+                        </p>
+
+                        <a href="contact.html" class="product-btn">
+                            Enquire Now
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ARDUINO -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card">
+
+                    <img
+                        src="https://store-usa.arduino.cc/cdn/shop/files/starterkit_02.unbox_1200x600_crop_center.jpg?v=1773148489"
+                        class="product-image"
+                        alt="Arduino starter kit"
+                        loading="lazy">
+
+                    <div class="card-body text-center">
+
+                        <h5>Arduino Kits</h5>
+
+                        <p>
+                            Arduino development kits and components
+                            for creating programmable projects
+                            and learning through building.
+                        </p>
+
+                        <a href="contact.html" class="product-btn">
+                            Enquire Now
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- LAPTOPS -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card product-card">
+
+                    <img
+                        src="https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTExL3Jhd3BpeGVsX29mZmljZV8zNl9waG90b19vZl9sYWJ0b3BfaXNvbGF0ZWRfd2hpdGVfYmFja2dyb3VuZF9iOTE2NWZkNS1lNWRlLTQwMGQtYThjOC0wYTVkOTFkNWZmNjYuanBn.jpg"
+                        class="product-image"
+                        alt="Laptop computer"
+                        loading="lazy">
+
+                    <div class="card-body text-center">
+
+                        <h5>Laptops</h5>
+
+                        <p>
+                            Computers suitable for programming,
+                            robotics learning, software development
+                            and everyday productivity.
+                        </p>
+
+                        <a href="contact.html" class="product-btn">
+                            Enquire Now
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= CONTACT BANNER ================= -->
+<section class="container mb-5">
+
+    <div class="contact-banner text-center">
+
+        <i class="bi bi-cart-check-fill fs-1 mb-3"
+           style="color:#ff8a35;"></i>
+
+        <h2 class="fw-bold">
+            Interested in Any of Our Products?
+        </h2>
+
+        <p class="text-white-50 mt-3">
+            Contact RoboMetrics Academy for product enquiries,
+            availability and further information.
+        </p>
+
+        <a href="contact.html" class="main-btn mt-3">
+            Contact Us
+            <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<footer>
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <h5>RoboMetrics Academy</h5>
+
+                <p>
+                    Empowering young minds through robotics,
+                    software development, creativity and
+                    practical learning.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <h5>Quick Links</h5>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="careers.html">Careers</a>
+                <a href="programs.html">Solutions</a>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h5>Explore</h5>
+
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h5>Contact</h5>
+
+                <p>
+                    <i class="bi bi-geo-alt me-2"></i>
+                    Lagos, Nigeria
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope me-2"></i>
+                     robometricsedu@gmail.com
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">
+                &copy; 2026 RoboMetrics Academy.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

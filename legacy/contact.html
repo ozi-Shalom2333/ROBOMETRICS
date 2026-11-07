@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | RoboMetrics Academy</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --orange: #FF6A00;
+            --dark: #101828;
+            --white: #FFFFFF;
+            --light: #F4F6FA;
+            --text: #303846;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            min-height: 66px;
+            padding: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+            z-index: 1000;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar .nav-link {
+            color: #172033 !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 10px !important;
+            position: relative;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--orange) !important;
+        }
+
+        .navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--orange);
+            border-radius: 50%;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+        }
+
+        .dropdown-item:hover {
+            color: var(--orange);
+            background: var(--light);
+        }
+
+        /* HERO */
+        .contact-hero {
+            background:
+            linear-gradient(rgba(10,20,40,.75), rgba(10,20,40,.75)),
+            url('images/contact-hero.jpg') center/cover no-repeat;
+
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .contact-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .contact-hero h1 span {
+            color: var(--orange);
+        }
+
+        .contact-hero p {
+            max-width: 600px;
+            font-size: 17px;
+        }
+
+        /* GENERAL SECTIONS */
+        .section-padding {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* CONTACT INFORMATION */
+        .contact-info {
+            background: white;
+            padding: 28px;
+            border-radius: 9px;
+            box-shadow: 0 5px 22px rgba(0,0,0,.06);
+            height: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff0e6;
+            color: var(--orange);
+            font-size: 21px;
+            border-radius: 8px;
+        }
+
+        .contact-item h5 {
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .contact-item p {
+            margin: 0;
+        }
+
+        .contact-item a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--orange);
+        }
+
+        /* CONTACT FORM */
+        .contact-form {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.07);
+        }
+
+        .contact-form label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .contact-form .form-control {
+            border: 1px solid #dce1e9;
+            padding: 13px;
+            border-radius: 5px;
+        }
+
+        .contact-form .form-control:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255,106,0,.12);
+        }
+
+        .btn-orange {
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+
+        .btn-orange:hover {
+            background: #e85f00;
+            color: white;
+        }
+
+        /* MAP */
+        .map-frame {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        /* CTA */
+        .contact-cta {
+            background: var(--navy);
+            color: white;
+            padding: 65px 20px;
+        }
+
+        .contact-cta h2 {
+            font-weight: 800;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #101828;
+            color: #d5d9e2;
+            padding: 55px 0 20px;
+        }
+
+        footer h5 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            color: #d5d9e2;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer a:hover {
+            color: var(--orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav {
+                align-items: flex-start;
+                padding-top: 15px;
+            }
+
+            .navbar .nav-link.active::after {
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 35px;
+            }
+
+            .contact-form {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+       <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+
+    <!-- Logo Symbol -->
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="images/logo.jpg" style="width: 75px;height: auto;object-fit: contain;" alt="RoboMetrics Logo">
+          
+        </a>
+
+    <!-- Logo Text -->
+    <div class="d-flex flex-column" style="line-height: 1;">
+        <span class="fw-bolder" style="font-size: 22px; letter-spacing: -1px;">
+            <span style="color: #1646A0;">Robo</span><span style="color: #FF6A00;">Metrics</span>
+        </span>
+
+        <span class="fw-bold fst-italic mt-1"
+              style="font-size: 17px; color: #102D86;">
+            Academy
+        </span>
+    </div>
+
+</a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="careers.html">Careers</a>
+                </li>
+
+                 <li class="nav-item">
+                    <a class="nav-link " href="programs.html">Solution</a>
+                </li>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                All Programs
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="programs.html#robotics">
+                                Robotics
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="programs.html#software">
+                                Software Development
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+<li class="nav-item">
+                    <a class="nav-link" href="store.html">Robometrics Store</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="contact.html">
+                        Contact Us
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="contact-hero">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-8">
+
+                <span class="section-subtitle text-white">
+                    WE WOULD LOVE TO HEAR FROM YOU
+                </span>
+
+                <h1 class="mt-3">
+                    Get In <span>Touch</span>
+                </h1>
+
+                <p>
+                    Have questions about RoboMetrics Academy?
+                    Want to learn more about our robotics and
+                    software development programmes?
+                    We are ready to hear from you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="section-padding">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-subtitle">CONTACT ROBOMETRICS</span>
+
+            <h2 class="section-title">
+                Let's Start a Conversation
+            </h2>
+
+            <p>
+                Reach out to us for enquiries, information
+                and other questions about the academy.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- CONTACT INFORMATION -->
+            <div class="col-lg-5">
+
+                <div class="contact-info">
+
+                    <h3 class="section-title mb-4">
+                        Contact Information
+                    </h3>
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+
+                        <div>
+                            <h5>Our Location</h5>
+                            <p>
+                                Add your academy's official address here.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+
+                        <div>
+                            <h5>Phone Number</h5>
+                            <p>
+                                <a href="tel:+2347039833201">
+                                   07039833201
+                                </a>
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+
+                        <div>
+                            <h5>Email Addresses</h5>
+
+                            <p>
+                                <a href="mailto:robometricsedu@gmail.com">
+                                    robometricsedu@gmail.com
+                                </a>
+                            </p>
+
+                         
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-item">
+
+                        <div class="contact-icon">
+                            <i class="bi bi-clock"></i>
+                        </div>
+
+                        <div>
+                            <h5>Working Hours</h5>
+                            <p>
+                                Add your official operating hours here.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+            <div class="col-lg-7">
+
+                <div class="contact-form">
+
+                    <h3 class="section-title mb-2">
+                        Send Us a Message
+                    </h3>
+
+                    <p class="mb-4">
+                        Fill in the form below and we will get back
+                        to you.
+                    </p>
+
+                    <!-- FORMSUBMIT CONTACT FORM -->
+                    <form action="https://formsubmit.co/robometricsedu@gmail.com"
+                          method="POST">
+
+                        <!-- EMAIL SUBJECT -->
+                        <input type="hidden" name="_subject"
+                               value="New RoboMetrics Academy Enquiry">
+
+                        <!-- SEND COPIES TO THESE EMAILS -->
+                        <input type="hidden" name="_cc"
+                               value="gideonogunbanwo@gmail.com,davidsonmike660@gmail.com">
+
+                        <!-- EMAIL FORMAT -->
+                        <input type="hidden" name="_template"
+                               value="table">
+
+                        <!-- CAPTCHA PROTECTION -->
+                        <input type="hidden" name="_captcha"
+                               value="true">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="name">Full Name</label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="name"
+                                       name="Full Name"
+                                       placeholder="Enter your full name"
+                                       required>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="email">Email Address</label>
+
+                                <input type="email"
+                                       class="form-control"
+                                       id="email"
+                                       name="email"
+                                       placeholder="Enter your email"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label for="phone">Phone Number</label>
+
+                            <input type="tel"
+                                   class="form-control"
+                                   id="phone"
+                                   name="Phone Number"
+                                   placeholder="Enter your phone number">
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label for="subject">Subject</label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="subject"
+                                   name="Subject"
+                                   placeholder="What is your enquiry about?"
+                                   required>
+
+                        </div>
+
+
+                        <div class="mb-4">
+
+                            <label for="message">Your Message</label>
+
+                            <textarea class="form-control"
+                                      id="message"
+                                      name="Message"
+                                      rows="5"
+                                      placeholder="Write your message here..."
+                                      required></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="btn btn-orange">
+                            Send Message
+                            <i class="bi bi-send ms-2"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOCATION SECTION -->
+<section class="section-padding" style="background: var(--light);">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-subtitle">FIND US</span>
+
+            <h2 class="section-title">Visit RoboMetrics Academy</h2>
+
+            <p>
+                Add your academy's location to help visitors find you.
+            </p>
+
+        </div>
+
+        <div class="bg-white p-2 rounded shadow-sm">
+
+            <!-- Replace the map search with your actual academy address -->
+            <iframe
+                class="map-frame"
+                src="https://www.google.com/maps?q=Lagos,Nigeria&output=embed"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="contact-cta text-center">
+
+    <div class="container">
+
+        <h2>Ready to Connect With Us?</h2>
+
+        <p class="mt-3 mb-4">
+            We welcome your questions and enquiries.
+            Contact RoboMetrics Academy today.
+        </p>
+
+        <a href="mailto:robometricsedu@gmail.com"
+           class="btn btn-orange">
+            Email Us
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <h5>RoboMetrics Academy</h5>
+
+                <p>
+                    Inspiring creativity and building skills through
+                    robotics and software development.
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-2 col-md-6 mb-4">
+
+                <h5>Quick Links</h5>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="careers.html">Careers</a>
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <h5>Our Solutions</h5>
+
+                <a href="programs.html#robotics">Robotics</a>
+                <a href="programs.html#software">Software Development</a>
+                <a href="events.html">Events</a>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <h5>Get In Touch</h5>
+
+                <a href="contact.html">Contact Us</a>
+
+                <a href="mailto:robometricsedu@gmail.com">
+                    <i class="bi bi-envelope me-2"></i>
+                    Send Us a Message
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p class="mb-0">
+                &copy; 2026 RoboMetrics Academy. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="bootstrap.js"></script>
+
+</body>
+</html>

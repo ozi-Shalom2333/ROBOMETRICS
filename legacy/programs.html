@@ -1,0 +1,929 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Programs | RoboMetrics Academy</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --orange: #FF6A00;
+            --dark: #101828;
+            --white: #FFFFFF;
+            --light: #F4F6FA;
+            --text: #303846;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--white);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            min-height: 66px;
+            padding: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+            z-index: 1000;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar .nav-link {
+            color: #172033 !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 10px !important;
+            position: relative;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--orange) !important;
+        }
+
+        .navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--orange);
+            border-radius: 50%;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+            padding: 10px;
+        }
+
+        .dropdown-item {
+            padding: 10px 15px;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            color: var(--orange);
+            background: var(--light);
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav {
+                align-items: flex-start;
+                padding-top: 15px;
+            }
+
+            .navbar .nav-link.active::after {
+                left: 10px;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(rgba(9,25,62,.75), rgba(9,25,62,.75)),
+                url("images/programs-hero.jpg") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin: 15px 0 20px;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .section-label {
+            color: var(--orange);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--orange);
+            color: white;
+            padding: 13px 27px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: .3s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        /* GENERAL SECTIONS */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 35px;
+            font-weight: 800;
+            margin: 12px 0 20px;
+        }
+
+        .section-text {
+            color: #606978;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        /* PROGRAM INTRO */
+        .intro-image {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* PROGRAM CARDS */
+        .programs-section {
+            background: var(--light);
+        }
+
+        .program-card {
+            background: white;
+            height: 100%;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+            transition: .3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 245px;
+            object-fit: cover;
+        }
+
+        .program-card-body {
+            padding: 30px;
+        }
+
+        .program-icon {
+            width: 55px;
+            height: 55px;
+            background: #fff0e6;
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .program-card h3 {
+            color: var(--navy);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .program-card p {
+            color: #667085;
+            line-height: 1.8;
+        }
+
+        .program-link {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .program-link:hover {
+            color: var(--navy);
+        }
+
+        /* DETAIL SECTIONS */
+        .detail-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .detail-title {
+            color: var(--navy);
+            font-size: 32px;
+            font-weight: 800;
+            margin: 12px 0 18px;
+        }
+
+        .detail-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .detail-list li {
+            margin-bottom: 14px;
+            color: var(--text);
+        }
+
+        .detail-list i {
+            color: var(--orange);
+            margin-right: 10px;
+        }
+
+        /* LEARNING BENEFITS */
+        .benefit-box {
+            background: white;
+            padding: 28px;
+            height: 100%;
+            border-radius: 5px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+        }
+
+        .benefit-box i {
+            font-size: 30px;
+            color: var(--orange);
+            margin-bottom: 17px;
+            display: inline-block;
+        }
+
+        .benefit-box h5 {
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .benefit-box p {
+            color: #667085;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 65px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            max-width: 650px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+            color: #e1e7f5;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #101828;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        footer h5 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        footer p,
+        footer a {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.9;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--orange);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 9px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #98a2b3;
+            font-size: 13px;
+        }
+
+        @media (max-width: 767px) {
+            .section-padding {
+                padding: 55px 0;
+            }
+
+            .hero {
+                min-height: 380px;
+            }
+
+            .section-title,
+            .detail-title {
+                font-size: 28px;
+            }
+
+            .intro-image,
+            .detail-image {
+                height: 280px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+
+    <!-- Logo Symbol -->
+  <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="images/logo.jpg" style="width: 75px;height: auto;object-fit: contain;" alt="RoboMetrics Logo">
+          
+        </a>
+
+    <!-- Logo Text -->
+    <div class="d-flex flex-column" style="line-height: 1;">
+        <span class="fw-bolder" style="font-size: 22px; letter-spacing: -1px;">
+            <span style="color: #1646A0;">Robo</span><span style="color: #FF6A00;">Metrics</span>
+        </span>
+
+        <span class="fw-bold fst-italic mt-1"
+              style="font-size: 17px; color: #102D86;">
+            Academy
+        </span>
+    </div>
+
+</a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent"
+                aria-controls="navbarContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+              </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="careers.html">Careers</a>
+                </li>
+
+                
+
+                   <li class="nav-item">
+                    <a class="nav-link active" href="programs.html">Solution</a>
+                </li>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                Robotics
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                Software Development
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+<li class="nav-item">
+                    <a class="nav-link" href="store.html">Robometrics Store</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+ 
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <span class="section-label">RoboMetrics Academy</span>
+
+            <h1>
+                Explore Our <span>Programs</span>
+            </h1>
+
+            <p>
+                Discover learning experiences designed to develop
+                creativity, practical knowledge and problem-solving
+                through robotics and software development.
+            </p>
+
+            <a href="#programs" class="hero-btn">
+                View Our Programs
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <img src="images/programs-intro.jpg"
+                     class="intro-image"
+                     alt="Learners participating in practical technology learning">
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="section-label">Our Learning Areas</span>
+
+                <h2 class="section-title">
+                    Building Skills for Tomorrow
+                </h2>
+
+                <p class="section-text">
+                    At RoboMetrics Academy, we believe that every learner
+                    has the potential to create something meaningful.
+                    Our programs are designed to make technology learning
+                    engaging, practical and inspiring.
+                </p>
+
+                <p class="section-text">
+                    We focus on two major areas: robotics and software
+                    development. Through these areas, learners explore
+                    ideas, develop projects and strengthen their
+                    problem-solving abilities.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROGRAMS -->
+<section class="programs-section section-padding" id="programs">
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">What We Offer</span>
+
+            <h2 class="section-title">
+                Explore Our Programs
+            </h2>
+
+            <p class="section-text mx-auto" style="max-width:650px;">
+                Our learning areas provide opportunities for learners
+                to explore technology, develop ideas and build practical
+                skills.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- ROBOTICS CARD -->
+            <div class="col-lg-6">
+                <div class="program-card">
+
+                    <img src="images/robotics-program.jpg"
+                         alt="Robotics learning program">
+
+                    <div class="program-card-body">
+
+                        <div class="program-icon">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <h3>Robotics</h3>
+
+                        <p>
+                            Our robotics program introduces learners
+                            to the exciting world of robots and
+                            intelligent machines. Through practical
+                            activities and creative projects, learners
+                            explore how robotic systems work and how
+                            technology can be used to solve problems.
+                        </p>
+
+                        <a href="#robotics" class="program-link">
+                            Discover Robotics
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- SOFTWARE CARD -->
+            <div class="col-lg-6">
+                <div class="program-card">
+
+                    <img src="images/software-program.jpg"
+                         alt="Software development program">
+
+                    <div class="program-card-body">
+
+                        <div class="program-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+
+                        <h3>Software Development</h3>
+
+                        <p>
+                            Our software development program introduces
+                            learners to programming and the creation
+                            of digital products. Learners explore
+                            coding concepts and develop the ability
+                            to turn ideas into websites and useful
+                            software projects.
+                        </p>
+
+                        <a href="#software" class="program-link">
+                            Discover Software Development
+                            <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ROBOTICS DETAILS -->
+<section class="section-padding" id="robotics">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <img src="images/robotics-detail.jpg"
+                     class="detail-image"
+                     alt="Learners working on a robotics project">
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="section-label">Program One</span>
+
+                <h2 class="detail-title">
+                    Robotics
+                </h2>
+
+                <p class="section-text">
+                    Robotics is an exciting learning area that combines
+                    creativity, logical thinking and practical
+                    problem-solving. Learners explore how robots are
+                    designed and how they can perform different tasks.
+                </p>
+
+                <p class="section-text">
+                    Through project-based activities, learners get
+                    opportunities to experiment with ideas, work
+                    together and develop their own robotic projects.
+                </p>
+
+                <ul class="detail-list">
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Introduction to robotics concepts
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Practical robotics projects
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Creative thinking and innovation
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Teamwork and problem-solving
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SOFTWARE DEVELOPMENT DETAILS -->
+<section class="section-padding" id="software"
+         style="background:var(--light);">
+
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="section-label">Program Two</span>
+
+                <h2 class="detail-title">
+                    Software Development
+                </h2>
+
+                <p class="section-text">
+                    Software development allows learners to understand
+                    how websites, applications and other digital
+                    products are created.
+                </p>
+
+                <p class="section-text">
+                    Learners explore programming concepts and develop
+                    their ability to think logically, solve problems
+                    and transform ideas into functional digital
+                    projects.
+                </p>
+
+                <ul class="detail-list">
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Introduction to programming
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Website development
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Software project development
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Logical thinking and creativity
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <img src="images/software-detail.jpg"
+                     class="detail-image"
+                     alt="Learner working on a software development project">
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- BENEFITS -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-label">The Learning Experience</span>
+
+            <h2 class="section-title">
+                What Learners Develop
+            </h2>
+
+            <p class="section-text mx-auto" style="max-width:650px;">
+                Our programs encourage learners to develop useful
+                skills while exploring their interests in technology.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="benefit-box">
+                    <i class="bi bi-lightbulb"></i>
+                    <h5>Creativity</h5>
+                    <p>
+                        Encouraging learners to generate ideas
+                        and explore new possibilities.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="benefit-box">
+                    <i class="bi bi-puzzle"></i>
+                    <h5>Problem-Solving</h5>
+                    <p>
+                        Developing the ability to understand
+                        challenges and find solutions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="benefit-box">
+                    <i class="bi bi-people"></i>
+                    <h5>Teamwork</h5>
+                    <p>
+                        Learning to collaborate and share
+                        ideas while working on projects.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="benefit-box">
+                    <i class="bi bi-gear"></i>
+                    <h5>Practical Skills</h5>
+                    <p>
+                        Applying knowledge through hands-on
+                        activities and creative projects.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+    <div class="container">
+
+        <h2>Start Your Learning Journey</h2>
+
+        <p>
+            Explore the possibilities of robotics and software
+            development with RoboMetrics Academy. Get in touch
+            to learn more about our programs.
+        </p>
+
+        <a href="contact.html" class="hero-btn">
+            Contact Us
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <h5>RoboMetrics Academy</h5>
+
+                <p>
+                    Inspiring learners through robotics and software
+                    development, creativity and practical learning.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <h5>Quick Links</h5>
+
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h5>Our Programs</h5>
+
+                <ul class="footer-links">
+                    <li><a href="#robotics">Robotics</a></li>
+                    <li><a href="#software">Software Development</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h5>Explore</h5>
+
+                <ul class="footer-links">
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 RoboMetrics Academy. All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="bootstrap.js"></script>
+
+</body>
+</html>

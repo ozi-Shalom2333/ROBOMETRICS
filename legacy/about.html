@@ -1,0 +1,1043 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | RoboMetrics Academy</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --orange: #FF6A00;
+            --dark: #101828;
+            --white: #FFFFFF;
+            --light: #F4F6FA;
+            --text: #303846;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            min-height: 66px;
+            padding: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+            z-index: 1000;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar .nav-link {
+            color: #172033 !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 10px !important;
+            position: relative;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--orange) !important;
+        }
+
+        .navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--orange);
+            border-radius: 50%;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+        }
+
+        .dropdown-item:hover {
+            color: var(--orange);
+            background: var(--light);
+        }
+
+        /* PAGE HERO */
+
+        .page-hero {
+            min-height: 310px;
+            background:
+                linear-gradient(rgba(13,20,35,.72), rgba(13,20,35,.72)),
+                url("images/about-hero.jpg") center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .page-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .page-hero h1 span {
+            color: var(--orange);
+        }
+
+        .page-hero p {
+            font-size: 17px;
+            color: #eeeeee;
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+        .breadcrumb-text {
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .breadcrumb-text a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .breadcrumb-text span {
+            color: var(--orange);
+        }
+
+        /* GENERAL */
+
+        .section-padding {
+            padding: 85px 0;
+        }
+
+        .small-label {
+            color: var(--orange);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+
+        .section-heading {
+            color: var(--navy);
+            font-size: 35px;
+            font-weight: 800;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading span {
+            color: var(--orange);
+        }
+
+        .orange-line {
+            width: 55px;
+            height: 4px;
+            background: var(--orange);
+            margin: 15px auto 20px;
+        }
+
+        .section-description {
+            color: #687386;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        /* ABOUT INTRODUCTION */
+
+        .about-intro {
+            background: white;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .about-content h2 {
+            color: var(--navy);
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .about-content p {
+            color: #687386;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .about-highlight {
+            border-left: 4px solid var(--orange);
+            padding: 12px 18px;
+            background: var(--light);
+            margin-top: 20px;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        /* MISSION AND VISION */
+
+        .purpose-section {
+            background: var(--light);
+        }
+
+        .purpose-card {
+            background: white;
+            padding: 35px 30px;
+            height: 100%;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+            border-bottom: 3px solid var(--orange);
+        }
+
+        .purpose-icon {
+            width: 58px;
+            height: 58px;
+            background: #FFF0E6;
+            color: var(--orange);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .purpose-card h3 {
+            color: var(--navy);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .purpose-card p {
+            color: #687386;
+            line-height: 1.9;
+        }
+
+        /* LEADERSHIP */
+
+        .leadership-section {
+            background: white;
+        }
+
+        .leader-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--light);
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,.07);
+        }
+
+        .leader-photo {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .leader-info {
+            padding: 35px;
+        }
+
+        .leader-info h3 {
+            color: var(--navy);
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .leader-role {
+            color: var(--orange);
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin: 12px 0 18px;
+        }
+
+        .leader-info p {
+            color: #687386;
+            line-height: 1.9;
+        }
+
+        /* CORE TEAM */
+
+        .team-section {
+            background: var(--light);
+        }
+
+        .team-card {
+            background: white;
+            height: 100%;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+            transition: .3s;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            background: #E5EAF2;
+        }
+
+        .team-info {
+            padding: 23px 15px 27px;
+        }
+
+        .team-info h4 {
+            color: var(--navy);
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .team-info p {
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0;
+        }
+
+        .team-top-line {
+            width: 45px;
+            height: 3px;
+            background: var(--orange);
+            margin: 0 auto 15px;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            background: var(--orange);
+            color: white;
+            padding: 65px 0;
+        }
+
+        .cta-section h2 {
+            font-weight: 800;
+        }
+
+        .cta-btn {
+            background: white;
+            color: var(--navy);
+            padding: 13px 27px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .cta-btn:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101828;
+            color: white;
+            padding: 65px 0 20px;
+        }
+
+        footer h5 {
+            color: var(--orange);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            color: #CBD2DF;
+            line-height: 1.8;
+        }
+
+        footer a {
+            display: block;
+            color: #CBD2DF;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        footer a:hover {
+            color: var(--orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #344054;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #CBD2DF;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav {
+                align-items: flex-start;
+                padding-top: 15px;
+            }
+
+            .navbar .nav-link.active::after {
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero {
+                min-height: 280px;
+            }
+
+            .page-hero h1 {
+                font-size: 36px;
+            }
+
+            .about-image {
+                margin-bottom: 30px;
+            }
+
+            .leader-photo {
+                height: 300px;
+            }
+
+            .section-heading {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+       <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+
+    <!-- Logo Symbol -->
+  <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="images/logo.jpg" style="width: 75px;height: auto;object-fit: contain;" alt="RoboMetrics Logo">
+          
+        </a>
+    <!-- Logo Text -->
+    <div class="d-flex flex-column" style="line-height: 1;">
+        <span class="fw-bolder" style="font-size: 22px; letter-spacing: -1px;">
+            <span style="color: #1646A0;">Robo</span><span style="color: #FF6A00;">Metrics</span>
+        </span>
+
+        <span class="fw-bold fst-italic mt-1"
+              style="font-size: 17px; color: #102D86;">
+            Academy
+        </span>
+    </div>
+
+</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="careers.html">Careers</a>
+                </li>
+
+                
+                   <li class="nav-item">
+                    <a class="nav-link" href="programs.html">Solution</a>
+                </li>
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                Robotics
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                Software Development
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+<li class="nav-item">
+                    <a class="nav-link" href="store.html">Robometrics Store</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- ABOUT HERO -->
+
+<section class="page-hero">
+    <div class="container">
+
+        <h1>About <span>RoboMetrics</span></h1>
+
+        <p>
+            Discover who we are, what drives us and the people
+            working together to inspire the next generation
+            through robotics and software development.
+        </p>
+
+        <div class="breadcrumb-text">
+            <a href="index.html">Home</a>
+            <span> / About Us</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- WHO WE ARE -->
+
+<section class="about-intro section-padding">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+                <img src="images/about.jpg"
+                     class="about-image"
+                     alt="RoboMetrics Academy team">
+            </div>
+
+            <div class="col-lg-6 ps-lg-5 about-content">
+
+                <span class="small-label">Who We Are</span>
+
+                <h2 class="mt-3">
+                    We Are RoboMetrics Academy
+                </h2>
+
+                <div class="orange-line"
+                     style="margin-left:0"></div>
+
+                <p>
+                    RoboMetrics Academy is a team passionate about
+                    introducing young minds to the exciting world
+                    of robotics and software development.
+                </p>
+
+                <p>
+                    We believe that technology education should
+                    be practical, engaging and inspiring. Our goal
+                    is to create opportunities for learners to
+                    explore ideas, develop useful skills and turn
+                    their creativity into real projects.
+                </p>
+
+                <div class="about-highlight">
+                    Building skills. Inspiring creativity.
+                    Developing tomorrow's innovators.
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- OUR PURPOSE -->
+
+<section class="purpose-section section-padding">
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="small-label">Our Purpose</span>
+
+            <h2 class="section-heading">
+                What <span>Drives Us</span>
+            </h2>
+
+            <div class="orange-line"></div>
+
+            <p class="section-description">
+                Our direction is guided by a clear purpose:
+                helping young people discover their abilities
+                and use technology creatively.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="purpose-card">
+
+                    <div class="purpose-icon">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        Our mission is to inspire and empower young
+                        minds through practical robotics and software
+                        development education. We aim to make learning
+                        engaging, encourage creative thinking and
+                        equip learners with useful skills to turn
+                        their ideas into reality.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="purpose-card">
+
+                    <div class="purpose-icon">
+                        <i class="bi bi-eye"></i>
+                    </div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        Our vision is to become a leading learning
+                        community where young innovators are inspired
+                        to explore technology, develop their abilities
+                        and create meaningful solutions that contribute
+                        positively to the future.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- LEADERSHIP -->
+
+<section class="leadership-section section-padding">
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="small-label">Our Leadership</span>
+
+            <h2 class="section-heading">
+                Meet Our <span>Leader</span>
+            </h2>
+
+            <div class="orange-line"></div>
+
+            <p class="section-description">
+                Every great team needs direction and purpose.
+                Meet the leader guiding the RoboMetrics team.
+            </p>
+
+        </div>
+
+        <div class="leader-card">
+
+            <div class="row g-0 align-items-center">
+
+                <div class="col-md-5">
+                    <img src="images/leader.jpg"
+                         class="leader-photo"
+                         alt="Ogunbanwo Gideon Adeola">
+                </div>
+
+                <div class="col-md-7">
+                    <div class="leader-info">
+
+                        <span class="small-label">
+                            Team Leadership
+                        </span>
+
+                        <h3 class="mt-3">
+                            Ogunbanwo Gideon Adeola
+                        </h3>
+
+                        <div class="leader-role">
+                            Team Leader — RoboMetrics Academy
+                        </div>
+
+                        <p>
+                            Meet Ogunbanwo Gideon Adeola, the leader
+                            of RoboMetrics Academy. He leads the team
+                            in its commitment to promoting robotics
+                            and software development through practical
+                            learning, creativity and teamwork.<br>
+                            He has successfully trained over 1000 students 
+                            and teachers.
+                        </p>
+
+                        <p>
+                            Together with the core team, he works
+                            towards building a learning environment
+                            where ideas are encouraged and innovation
+                            can grow.
+                        </p>
+<div class="flex gap-4 items-center mt-auto"><a href="https://www.linkedin.com/in/david-chukwuchebem-13912734a/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#FF6A00] transition-colors duration-200" aria-label="Chukwuchebem David LinkedIn"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg></a><a href="https://www.instagram.com/david.chukwuchebem/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#FF6A00] transition-colors duration-200" aria-label="Chukwuchebem David Instagram"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg></a><a href="https://x.com/@dextrus001/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#FF6A00] transition-colors duration-200" aria-label="Chukwuchebem David Twitter"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path></svg></a></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CORE TEAM -->
+
+<section class="team-section section-padding">
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="small-label">The People Behind RoboMetrics</span>
+
+            <h2 class="section-heading">
+                Meet Our <span>Core Team</span>
+            </h2>
+
+            <div class="orange-line"></div>
+
+            <p class="section-description">
+                Meet the talented individuals working together
+                to make the RoboMetrics vision a reality.
+                Each member contributes to our shared passion
+                for creativity, learning and innovation.
+            </p>
+
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- MICHAEL DAVID -->
+
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+
+                    <img src="images/michael.jpg"
+                         class="team-photo"
+                         alt="Michael David">
+
+                    <div class="team-info">
+                        <div class="team-top-line"></div>
+
+                        <h4>Michael David</h4>
+
+                        <p><p class="text-xs text-gray-600 font-semibold mb-3 leading-relaxed">Chief Technology Officer &amp; Software Developer</p></p>
+                        <a href="https://www.tiktok.com/@michaeldavidson66"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="text-decoration-none me-2"
+   style="color: #0d6efd; font-size: 25px;"
+   title="Favour's TikTok">
+
+    <i class="bi bi-tiktok"></i>
+<a href="https://davidson-michael.netlify.app"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="text-decoration-none me-2"
+   style="color: #0d6efd; font-size: 25px;"
+   title="Michael's Website">
+
+    <i class="bi bi-globe"></i>
+
+</a>
+
+<a href="https://wa.me/2349040183608"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="text-decoration-none me-2"
+   style="color: #0d6efd; font-size: 25px;"
+   title="Contact Michael on WhatsApp">
+
+    <i class="bi bi-whatsapp"></i>
+
+</a>
+
+
+                        <div class="flex gap-4 items-center mt-auto"><a href="https://michael-dave-portfolio.netlify.app" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#FF6A00] transition-colors duration-200" aria-label="Michael David LinkedIn"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg></a><a href="https://www.instagram.com/davidson88874/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#FF6A00] transition-colors duration-200" aria-label="Michael David Instagram"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg></a><a href="https://x.com/@MichaelDave8888/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#FF6A00] transition-colors duration-200" aria-label="Michael David Twitter"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="22" width="22" xmlns="http://www.w3.org/2000/svg"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path></svg></a></div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- NWOSU FAVOUR -->
+
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+
+                    <img src="images/favour.jpg"
+                         class="team-photo"
+                         alt="Nwosu Favour">
+
+                    <div class="team-info">
+                        <div class="team-top-line"></div>
+
+                        <h4>Nwosu Favour</h4>
+
+                        <p><p class="text-xs text-gray-600 font-semibold mb-3 leading-relaxed">Robotics Enthusiast</p></p>
+                        
+<a href="https://www.tiktok.com/@favournwosu761"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="text-decoration-none me-2"
+   style="color: #0d6efd; font-size: 25px;"
+   title="Favour's TikTok">
+
+    <i class="bi bi-tiktok"></i>
+
+</a>
+
+<a href="https://wa.me/2347089392408"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="text-decoration-none me-2"
+   style="color: #0d6efd; font-size: 25px;"
+   title="Contact favour on WhatsApp">
+
+    <i class="bi bi-whatsapp"></i>
+
+</a>
+
+                      
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- OLANREWAJU MUKTAR -->
+
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+
+                    <img src="images/muktar.jpg"
+                         class="team-photo"
+                         alt="Olanrewaju Muktar">
+
+                    <div class="team-info">
+                        <div class="team-top-line"></div>
+
+                        <h4>Olanrewaju Muktar</h4>
+
+                        <p><p class="text-xs text-gray-600 font-semibold mb-3 leading-relaxed">Technology Officer &amp; Software Developer</p></p>
+                        
+<a href="https://wa.me/2348032531084"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="text-decoration-none me-2"
+   style="color: #0d6efd; font-size: 25px;"
+   title="Contact Muktar on WhatsApp">
+
+    <i class="bi bi-whatsapp"></i>
+
+</a>
+
+                       
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- RUFAI ABDULBASIT -->
+
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+
+                    <img src="images/abdulbasit.jpg"
+                         class="team-photo"
+                         alt="Rufai Abdulbasit">
+
+                    <div class="team-info">
+                        <div class="team-top-line"></div>
+
+                        <h4>Rufai Abdulbasit</h4>
+
+                        <p><p class="text-xs text-gray-600 font-semibold mb-3 leading-relaxed"> Chief Robotics Enthusiast </p></p>
+                        <a href="https://www.tiktok.com/@rufaineymar"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="text-decoration-none me-2"
+   style="color: #0d6efd; font-size: 25px;"
+   title="Favour's TikTok">
+
+    <i class="bi bi-tiktok"></i>
+
+</a>
+                 
+<a href="https://wa.me/2348105981772"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="text-decoration-none me-2"
+   style="color: #0d6efd; font-size: 25px;"
+   title="Contact Basit on WhatsApp">
+
+    <i class="bi bi-whatsapp"></i>
+
+</a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta-section text-center">
+    <div class="container">
+
+        <h2>Be Part Of The Future</h2>
+
+        <p class="mt-3">
+            Discover what is possible when creativity meets
+            robotics and software development.
+        </p>
+
+        <a href="contact.html" class="cta-btn">
+            Contact RoboMetrics
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <h5>RoboMetrics Academy</h5>
+
+                <p>
+                    Empowering young minds through robotics,
+                    software development, creativity and
+                    practical learning.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <h5>Quick Links</h5>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="careers.html">Careers</a>
+                <a href="programs.html">Solutions</a>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h5>Explore</h5>
+
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h5>Contact</h5>
+
+                <p>
+                    <i class="bi bi-geo-alt me-2"></i>
+                    Lagos, Nigeria
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope me-2"></i>
+                    robometricsedu@gmail.com
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">
+                &copy; 2026 RoboMetrics Academy.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="bootstrap.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Careers | RoboMetrics Academy</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --orange: #FF6A00;
+            --dark: #101828;
+            --white: #FFFFFF;
+            --light: #F4F6FA;
+            --text: #303846;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+        }
+
+        /* NAVBAR - SAME AS ABOUT PAGE */
+
+        .navbar {
+            background: white;
+            min-height: 66px;
+            padding: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+            z-index: 1000;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar .nav-link {
+            color: #172033 !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 10px !important;
+            position: relative;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--orange) !important;
+        }
+
+        .navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--orange);
+            border-radius: 50%;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+        }
+
+        .dropdown-item:hover {
+            color: var(--orange);
+            background: var(--light);
+        }
+
+        /* HERO */
+
+        .careers-hero {
+            min-height: 390px;
+            background:
+                linear-gradient(rgba(13,20,35,.72), rgba(13,20,35,.72)),
+                url("images/careers-hero.jpg") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .careers-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            max-width: 700px;
+        }
+
+        .careers-hero h1 span {
+            color: var(--orange);
+        }
+
+        .careers-hero p {
+            font-size: 17px;
+            color: #eeeeee;
+            max-width: 650px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        .breadcrumb-text {
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .breadcrumb-text a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .breadcrumb-text span {
+            color: var(--orange);
+        }
+
+        /* GENERAL */
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .small-label {
+            color: var(--orange);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+
+        .section-heading {
+            color: var(--navy);
+            font-size: 35px;
+            font-weight: 800;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading span {
+            color: var(--orange);
+        }
+
+        .orange-line {
+            width: 55px;
+            height: 4px;
+            background: var(--orange);
+            margin: 15px auto 20px;
+        }
+
+        .section-description {
+            color: #687386;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        /* INTRODUCTION */
+
+        .career-intro {
+            background: white;
+        }
+
+        .career-intro h2 {
+            color: var(--navy);
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .career-intro p {
+            color: #687386;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .career-image {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* CAREER PATHS */
+
+        .career-paths {
+            background: var(--light);
+        }
+
+        .career-card {
+            background: white;
+            padding: 35px 30px;
+            height: 100%;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.05);
+            border-bottom: 3px solid var(--orange);
+            transition: .3s;
+        }
+
+        .career-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .career-icon {
+            width: 65px;
+            height: 65px;
+            background: #FFF0E6;
+            color: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            border-radius: 5px;
+            margin-bottom: 22px;
+        }
+
+        .career-card h3 {
+            color: var(--navy);
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .career-card p {
+            color: #687386;
+            line-height: 1.8;
+        }
+
+        .career-card a {
+            color: var(--orange);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .career-card a:hover {
+            color: var(--navy);
+        }
+
+        /* DEVELOPMENT STEPS */
+
+        .development-section {
+            background: white;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 30px 20px;
+            height: 100%;
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 21px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            color: var(--navy);
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: #687386;
+            line-height: 1.8;
+        }
+
+        /* CONTACT CTA */
+
+        .cta-section {
+            background: var(--navy);
+            color: white;
+            padding: 65px 0;
+        }
+
+        .cta-section h2 {
+            font-weight: 800;
+            font-size: 32px;
+        }
+
+        .cta-section p {
+            color: #e4e9f4;
+            line-height: 1.8;
+        }
+
+        .cta-btn {
+            background: var(--orange);
+            color: white;
+            padding: 13px 27px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 800;
+            display: inline-block;
+            margin-top: 15px;
+            transition: .3s;
+        }
+
+        .cta-btn:hover {
+            background: white;
+            color: var(--navy);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #101828;
+            color: white;
+            padding: 65px 0 20px;
+        }
+
+        footer h5 {
+            color: var(--orange);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            color: #CBD2DF;
+            line-height: 1.8;
+        }
+
+        footer a {
+            display: block;
+            color: #CBD2DF;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        footer a:hover {
+            color: var(--orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #344054;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #CBD2DF;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 991px) {
+            .navbar-nav {
+                align-items: flex-start;
+                padding-top: 15px;
+            }
+
+            .navbar .nav-link.active::after {
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .careers-hero {
+                min-height: 300px;
+            }
+
+            .careers-hero h1 {
+                font-size: 36px;
+            }
+
+            .career-image {
+                margin-bottom: 30px;
+                height: 300px;
+            }
+
+            .section-heading {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+     <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+
+    <!-- Logo Symbol -->
+  <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="images/logo.jpg" style="width: 75px;height: auto;object-fit: contain;" alt="RoboMetrics Logo">
+          
+        </a>
+
+    <!-- Logo Text -->
+    <div class="d-flex flex-column" style="line-height: 1;">
+        <span class="fw-bolder" style="font-size: 22px; letter-spacing: -1px;">
+            <span style="color: #1646A0;">Robo</span><span style="color: #FF6A00;">Metrics</span>
+        </span>
+
+        <span class="fw-bold fst-italic mt-1"
+              style="font-size: 17px; color: #102D86;">
+            Academy
+        </span>
+    </div>
+
+</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="careers.html">Careers</a>
+                </li>
+
+                   <li class="nav-item">
+                    <a class="nav-link " href="programs.html">Solution</a>
+                </li>
+
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                Robotics
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                Software Development
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+<li class="nav-item">
+                    <a class="nav-link" href="store.html">Robometrics Store</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- CAREERS HERO -->
+
+<section class="careers-hero">
+    <div class="container">
+
+        <h1>
+            Build Your Future With
+            <span>RoboMetrics</span>
+        </h1>
+
+        <p>
+            Explore exciting career paths in robotics and software
+            development. Discover your interests, develop your skills
+            and become part of the next generation of innovators.
+        </p>
+
+        <div class="breadcrumb-text">
+            <a href="index.html">Home</a>
+            <span> / Careers</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="career-intro section-padding">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+                <img src="images/careers.jpg"
+                     class="career-image"
+                     alt="Robotics and software development">
+            </div>
+
+            <div class="col-lg-6 ps-lg-5">
+
+                <span class="small-label">Explore Opportunities</span>
+
+                <h2 class="mt-3">
+                    Discover What You Can Become
+                </h2>
+
+                <div class="orange-line"
+                     style="margin-left:0"></div>
+
+                <p>
+                    At RoboMetrics Academy, we believe that curiosity,
+                    creativity and continuous learning can open doors
+                    to exciting opportunities.
+                </p>
+
+                <p>
+                    Whether you are interested in building robots or
+                    creating digital products, exploring technology
+                    can help you discover your strengths and develop
+                    valuable skills.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CAREER PATHS -->
+
+<section class="career-paths section-padding">
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="small-label">Career Opportunities</span>
+
+            <h2 class="section-heading">
+                Explore Your <span>Career Paths</span>
+            </h2>
+
+            <div class="orange-line"></div>
+
+            <p class="section-description">
+                Discover some of the exciting fields connected to
+                the two main areas of focus at RoboMetrics Academy.
+            </p>
+
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-lg-5 col-md-6">
+                <div class="career-card">
+
+                    <div class="career-icon">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <h3>Robotics</h3>
+
+                    <p>
+                        Explore the world of robots, automation and
+                        intelligent machines. Robotics can lead to
+                        opportunities in robot design, development,
+                        programming and engineering.
+                    </p>
+
+                    <a href="programs.html">
+                        Explore Robotics
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="col-lg-5 col-md-6">
+                <div class="career-card">
+
+                    <div class="career-icon">
+                        <i class="bi bi-code-slash"></i>
+                    </div>
+
+                    <h3>Software Development</h3>
+
+                    <p>
+                        Discover how websites, applications and
+                        software systems are created. This field
+                        offers opportunities in web development,
+                        application development and programming.
+                    </p>
+
+                    <a href="programs.html">
+                        Explore Software Development
+                        <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- DEVELOPMENT PATH -->
+
+<section class="development-section section-padding">
+    <div class="container">
+
+        <div class="text-center">
+
+            <span class="small-label">Your Journey</span>
+
+            <h2 class="section-heading">
+                How To Build Your <span>Future</span>
+            </h2>
+
+            <div class="orange-line"></div>
+
+            <p class="section-description">
+                Every great career begins with curiosity and a
+                willingness to learn. Here are three useful steps
+                to begin exploring your interests.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="step-card">
+
+                    <div class="step-number">01</div>
+
+                    <h3>Discover Your Interest</h3>
+
+                    <p>
+                        Explore robotics and software development
+                        to discover which area excites you most.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="step-card">
+
+                    <div class="step-number">02</div>
+
+                    <h3>Develop Your Skills</h3>
+
+                    <p>
+                        Learn new concepts, practise regularly
+                        and build a strong foundation in your
+                        chosen field.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="step-card">
+
+                    <div class="step-number">03</div>
+
+                    <h3>Create Projects</h3>
+
+                    <p>
+                        Apply what you have learned by working
+                        on projects and documenting your progress.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT CTA -->
+
+<section class="cta-section text-center">
+    <div class="container">
+
+        <h2>Let's Build The Future Together</h2>
+
+        <p class="mt-3">
+            Have questions about RoboMetrics Academy or want
+            to learn more about our work?
+        </p>
+
+        <a href="contact.html" class="cta-btn">
+            Contact Us
+            <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <h5>RoboMetrics Academy</h5>
+
+                <p>
+                    Empowering young minds through robotics,
+                    software development, creativity and
+                    practical learning.
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <h5>Quick Links</h5>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="careers.html">Careers</a>
+                <a href="programs.html">Solutions</a>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h5>Explore</h5>
+
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div class="col-lg-3 col-md-4">
+                <h5>Contact</h5>
+
+                <p>
+                    <i class="bi bi-geo-alt me-2"></i>
+                    Lagos, Nigeria
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope me-2"></i>
+                   robometricsedu@gmail.com
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="mb-0">
+                &copy; 2026 RoboMetrics Academy.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="bootstrap.js"></script>
+
+</body>
+</html>

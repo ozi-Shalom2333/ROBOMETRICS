@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | RoboMetrics Academy</title>
+
+    <link rel="stylesheet" href="bootstrap.css">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --orange: #FF6A00;
+            --dark: #101828;
+            --white: #FFFFFF;
+            --light: #F4F6FA;
+            --text: #303846;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            margin: 0;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            min-height: 66px;
+            padding: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+            z-index: 1000;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .navbar-nav {
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar .nav-link {
+            color: #172033 !important;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 12px 10px !important;
+            position: relative;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--orange) !important;
+        }
+
+        .navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--orange);
+            border-radius: 50%;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,.12);
+        }
+
+        .dropdown-item:hover {
+            color: var(--orange);
+            background: var(--light);
+        }
+
+        /* HERO */
+        .events-hero {
+            background:
+            linear-gradient(rgba(10,20,40,.72), rgba(10,20,40,.72)),
+            url('images/events-hero.jpg') center/cover no-repeat;
+
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .events-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .events-hero h1 span {
+            color: var(--orange);
+        }
+
+        .events-hero p {
+            max-width: 600px;
+            font-size: 17px;
+        }
+
+        /* GENERAL SECTIONS */
+        .section-padding {
+            padding: 75px 0;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* EVENT CARDS */
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 22px rgba(0,0,0,.07);
+            height: 100%;
+            transition: .3s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 28px rgba(0,0,0,.12);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .event-card-body {
+            padding: 25px;
+        }
+
+        .event-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff0e6;
+            color: var(--orange);
+            border-radius: 8px;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .event-card h4 {
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .event-label {
+            display: inline-block;
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        /* HIGHLIGHTS */
+        .highlight-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            height: 100%;
+            box-shadow: 0 4px 18px rgba(0,0,0,.05);
+        }
+
+        .highlight-box i {
+            font-size: 35px;
+            color: var(--orange);
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .highlight-box h5 {
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        /* EVENT GALLERY */
+        .event-gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 9px;
+            margin-bottom: 24px;
+        }
+
+        /* CTA */
+        .events-cta {
+            background: var(--navy);
+            color: white;
+            padding: 65px 20px;
+        }
+
+        .events-cta h2 {
+            font-weight: 800;
+        }
+
+        .btn-orange {
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+
+        .btn-orange:hover {
+            background: #e85f00;
+            color: white;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #101828;
+            color: #d5d9e2;
+            padding: 55px 0 20px;
+        }
+
+        footer h5 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            color: #d5d9e2;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        footer a:hover {
+            color: var(--orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-nav {
+                align-items: flex-start;
+                padding-top: 15px;
+            }
+
+            .navbar .nav-link.active::after {
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .events-hero h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+     <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+
+    <!-- Logo Symbol -->
+   <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img src="images/logo.jpg" style="width: 75px;height: auto;object-fit: contain;" alt="RoboMetrics Logo">
+          
+        </a>
+
+    <!-- Logo Text -->
+    <div class="d-flex flex-column" style="line-height: 1;">
+        <span class="fw-bolder" style="font-size: 22px; letter-spacing: -1px;">
+            <span style="color: #1646A0;">Robo</span><span style="color: #FF6A00;">Metrics</span>
+        </span>
+
+        <span class="fw-bold fst-italic mt-1"
+              style="font-size: 17px; color: #102D86;">
+            Academy
+        </span>
+    </div>
+
+</a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="careers.html">Careers</a>
+                </li>
+
+                 <li class="nav-item">
+                    <a class="nav-link " href="programs.html">Solution</a>
+                </li>
+
+
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="programs.html">
+                                All Programs
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="programs.html#robotics">
+                                Robotics
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="programs.html#software">
+                                Software Development
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+<li class="nav-item">
+                    <a class="nav-link" href="store.html">Robometrics Store</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="events-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+
+                <span class="section-subtitle text-white">
+                    WHAT'S HAPPENING AT ROBOMETRICS
+                </span>
+
+                <h1 class="mt-3">
+                    Discover Our <span>Events</span>
+                </h1>
+
+                <p>
+                    Explore the activities, learning experiences and
+                    special moments that bring our RoboMetrics community
+                    together.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- INTRODUCTION -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 mb-4 mb-lg-0">
+
+                <span class="section-subtitle">EVENTS & ACTIVITIES</span>
+
+                <h2 class="section-title">
+                    Learning Beyond the Classroom
+                </h2>
+
+                <p>
+                    At RoboMetrics Academy, learning goes beyond
+                    everyday lessons. Events and activities provide
+                    opportunities to share ideas, explore creativity
+                    and celebrate learning.
+                </p>
+
+                <p>
+                    Our events section keeps visitors informed about
+                    activities, programmes and important announcements
+                    from the academy.
+                </p>
+
+                <a href="contact.html" class="btn btn-orange mt-3">
+                    Get In Touch
+                </a>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <img src="images/events-intro.jpg"
+                     class="img-fluid rounded shadow"
+                     alt="RoboMetrics academy event">
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- UPCOMING EVENTS -->
+<section class="section-padding" style="background: var(--light);">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-subtitle">STAY INFORMED</span>
+
+            <h2 class="section-title">Upcoming Events</h2>
+
+            <p>
+                Find out about upcoming activities and announcements
+                from RoboMetrics Academy.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- EVENT 1 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="event-card">
+
+                    <img src="images/event1.jpg"
+                         alt="Robotics event">
+
+                    <div class="event-card-body">
+
+                        <span class="event-label">
+                            Event Announcement
+                        </span>
+
+                        <div class="event-icon">
+                            <i class="bi bi-robot"></i>
+                        </div>
+
+                        <h4>Robotics Activities</h4>
+
+                        <p>
+                            Add details about your next robotics event,
+                            including its date, venue and activities.
+                        </p>
+
+                        <p class="mb-0">
+                            <i class="bi bi-calendar-event me-2"
+                               style="color: var(--orange);"></i>
+                            Date to be announced
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- EVENT 2 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="event-card">
+
+                    <img src="images/event2.jpg"
+                         alt="Software development event">
+
+                    <div class="event-card-body">
+
+                        <span class="event-label">
+                            Event Announcement
+                        </span>
+
+                        <div class="event-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+
+                        <h4>Software Development Activities</h4>
+
+                        <p>
+                            Add information about software development
+                            events, demonstrations or presentations.
+                        </p>
+
+                        <p class="mb-0">
+                            <i class="bi bi-calendar-event me-2"
+                               style="color: var(--orange);"></i>
+                            Date to be announced
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- EVENT 3 -->
+            <div class="col-lg-4 col-md-6">
+
+                <div class="event-card">
+
+                    <img src="images/event3.jpg"
+                         alt="Academy event">
+
+                    <div class="event-card-body">
+
+                        <span class="event-label">
+                            Event Announcement
+                        </span>
+
+                        <div class="event-icon">
+                            <i class="bi bi-calendar2-event"></i>
+                        </div>
+
+                        <h4>Special Academy Events</h4>
+
+                        <p>
+                            Use this space to announce special events,
+                            celebrations and other academy activities.
+                        </p>
+
+                        <p class="mb-0">
+                            <i class="bi bi-calendar-event me-2"
+                               style="color: var(--orange);"></i>
+                            Date to be announced
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- EVENT HIGHLIGHTS -->
+<section class="section-padding">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-subtitle">WHAT TO EXPECT</span>
+
+            <h2 class="section-title">Our Event Highlights</h2>
+
+            <p>
+                Experiences that make learning engaging and memorable.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="highlight-box">
+
+                    <i class="bi bi-robot"></i>
+
+                    <h5>Robotics Experiences</h5>
+
+                    <p>
+                        Activities that give learners opportunities
+                        to explore robotics and develop practical ideas.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="highlight-box">
+
+                    <i class="bi bi-laptop"></i>
+
+                    <h5>Software Development</h5>
+
+                    <p>
+                        Opportunities to share coding projects,
+                        demonstrate applications and learn together.
+                    </p>
+
+                </div>
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="highlight-box">
+
+                    <i class="bi bi-people"></i>
+
+                    <h5>Community Activities</h5>
+
+                    <p>
+                        Activities that encourage participation,
+                        teamwork and knowledge sharing.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- EVENT PHOTO GALLERY -->
+<section class="section-padding event-gallery"
+         style="background: var(--light);">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="section-subtitle">EVENT MOMENTS</span>
+
+            <h2 class="section-title">Memories From Our Activities</h2>
+
+            <p>
+                A collection of moments from our academy activities
+                and events.
+            </p>
+
+        </div>
+
+
+        <div class="row">
+
+            <div class="col-lg-4 col-md-6">
+                <img src="images/event-gallery1.jpg"
+                     alt="Academy event moment">
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <img src="images/event-gallery2.jpg"
+                     alt="Robotics activity">
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <img src="images/event-gallery3.jpg"
+                     alt="Learners participating in an activity">
+            </div>
+
+        </div>
+
+        <div class="text-center mt-3">
+
+            <a href="gallery.html" class="btn btn-orange">
+                View Full Gallery
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="events-cta text-center">
+
+    <div class="container">
+
+        <h2>Stay Connected With RoboMetrics</h2>
+
+        <p class="mt-3 mb-4">
+            Want to learn more about our activities and upcoming events?
+            Get in touch with us.
+        </p>
+
+        <a href="contact.html" class="btn btn-orange">
+            Contact Us
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <h5>RoboMetrics Academy</h5>
+
+                <p>
+                    Inspiring creativity and building skills through
+                    robotics and software development.
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-2 col-md-6 mb-4">
+
+                <h5>Quick Links</h5>
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="careers.html">Careers</a>
+                <a href="gallery.html">Gallery</a>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <h5>Our Solutions</h5>
+
+                <a href="programs.html#robotics">Robotics</a>
+                <a href="programs.html#software">Software Development</a>
+                <a href="events.html">Events</a>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6 mb-4">
+
+                <h5>Get In Touch</h5>
+
+                <a href="contact.html">Contact Us</a>
+
+                <a href="contact.html">
+                    <i class="bi bi-envelope me-2"></i>
+                    Send Us a Message
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p class="mb-0">
+                &copy; 2026 RoboMetrics Academy. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="bootstrap.js"></script>
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 import { motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { Menu, Phone } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { MobileMenu } from '@/components/nav/MobileMenu'
 import { SolutionsDropdown } from '@/components/nav/SolutionsDropdown'
@@ -16,6 +16,12 @@ export function Navbar() {
   const { scrollY } = useScroll()
 
   useMotionValueEvent(scrollY, 'change', (latest) => setScrolled(latest > 8))
+
+  useEffect(() => {
+    const closeMenu = () => setMobileOpen(false)
+    window.addEventListener('popstate', closeMenu)
+    return () => window.removeEventListener('popstate', closeMenu)
+  }, [])
 
   return (
     <>

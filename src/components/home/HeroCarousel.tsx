@@ -33,7 +33,7 @@ export function HeroCarousel() {
 
     const timer = window.setInterval(() => advance(1), AUTOPLAY_MS)
     return () => window.clearInterval(timer)
-  }, [advance, interacting, paused, reduceMotion])
+  }, [advance, index, interacting, paused, reduceMotion])
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'ArrowRight') {
@@ -183,7 +183,6 @@ export function HeroCarousel() {
               type="button"
               onClick={() => setPaused((current) => !current)}
               aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
-              aria-pressed={paused}
               className="grid size-10 place-items-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white"
             >
               {paused ? (

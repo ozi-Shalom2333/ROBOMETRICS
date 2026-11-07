@@ -26,6 +26,12 @@ export function SolutionsDropdown() {
   const active = location.pathname.startsWith('/programs')
 
   useEffect(() => {
+    const closeMenu = () => setOpen(false)
+    window.addEventListener('popstate', closeMenu)
+    return () => window.removeEventListener('popstate', closeMenu)
+  }, [])
+
+  useEffect(() => {
     if (!open) return
 
     const handlePointerDown = (event: PointerEvent) => {

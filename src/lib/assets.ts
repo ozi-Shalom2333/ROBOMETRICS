@@ -51,4 +51,14 @@ export const assets = {
     roboticsDetail: '/images/robotics-detail.jpg',
     softwareDetail: '/images/software-detail.jpg',
   },
+
+  workshops: {
+    groupLaptop: '/images/workshop-1.jpg',
+    facilitatorTalk: '/images/workshop-2.jpg',
+    mentorKit: '/images/workshop-3.jpg',
+    classroomSession: '/images/workshop-4.jpg',
+    robotDemo: '/images/workshop-5.jpg',
+    lineFollower: '/images/workshop-6.jpg',
+    labOverview: '/images/workshop-7.jpg',
+  },
 } as const

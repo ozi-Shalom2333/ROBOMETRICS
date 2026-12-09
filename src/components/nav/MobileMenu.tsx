@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, ChevronDown, Mail, MapPin, Phone, X } from 'l
 import { useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Logo } from '@/components/ui/Logo'
+import { buttonStyles } from '@/components/ui/button-styles'
 import { navigation, site } from '@/data/site'
 import { useFocusTrap } from '@/hooks/useFocusTrap'
 import { useScrollLock } from '@/hooks/useScrollLock'
@@ -197,7 +198,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               <NavLink
                 to="/contact"
                 onClick={handleClose}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_-16px_rgb(255_106_0/0.85)] transition-colors hover:bg-accent-strong"
+                className={buttonStyles({ className: 'mt-2 w-full' })}
               >
                 Start a conversation
                 <ArrowRight className="size-4" aria-hidden="true" />

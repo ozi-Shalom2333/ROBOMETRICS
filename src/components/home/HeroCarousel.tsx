@@ -101,7 +101,7 @@ export function HeroCarousel() {
         className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:80px_80px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"
       />
 
-      <div className="container-page relative z-10 flex min-h-[660px] flex-col justify-center pt-16 pb-44 sm:min-h-[700px] lg:min-h-[740px]">
+      <div className="container-page relative z-10 flex min-h-[620px] flex-col justify-center pt-14 pb-36 sm:min-h-[680px] sm:pt-16 sm:pb-44 lg:min-h-[740px]">
         <AnimatePresence initial={false} mode="wait" custom={direction}>
           <motion.div
             key={active.id}

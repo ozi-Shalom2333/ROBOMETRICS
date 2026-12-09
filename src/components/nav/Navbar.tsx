@@ -76,7 +76,7 @@ export function Navbar() {
 
           <a
             href={site.contact.phoneHref}
-            className="hidden items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-xs font-semibold text-navy-700 transition-colors hover:border-navy-200 hover:bg-navy-50 xl:flex"
+            className="hidden items-center gap-2 rounded-xl border border-line bg-white px-3.5 py-2 text-xs font-semibold text-navy-700 transition-colors hover:border-navy-200 hover:bg-navy-50 xl:flex"
           >
             <Phone className="size-3.5 text-accent" aria-hidden="true" />
             {displayPhone}
